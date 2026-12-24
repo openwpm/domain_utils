@@ -2,6 +2,13 @@
 History
 =======
 
+0.9.0 (2026-12-24)
+------------------
+
+* Optional parameters are now keyword-only; passing them positionally raises
+  ``TypeError`` (#45).
+* The version number is now chosen at release time with ``just bump`` (#48).
+
 0.8.0 (2026-09-05)
 ------------------
 

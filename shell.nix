@@ -61,6 +61,9 @@ in
     ];
 
     shellHook = ''
+      # pre-commit's python 3.14 dependencies end up here and would shadow .venv.
+      unset PYTHONPATH
+
       echo "domain_utils dev shell - python $(python3 --version 2>&1 | cut -d' ' -f2), uv $(uv --version | cut -d' ' -f2), ruff $(ruff --version | cut -d' ' -f2)"
       echo "  just ci | just test | just lint | just typecheck | just --list"
     '';

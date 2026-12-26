@@ -8,6 +8,8 @@ History
 * Optional parameters are now keyword-only; passing them positionally raises
   ``TypeError`` (#45).
 * The version number is now chosen at release time with ``just bump`` (#48).
+* ``get_etld1`` returns an empty string for a host that is itself a public
+  suffix, as documented, instead of e.g. ``.github.io``.
 
 0.8.0 (2026-09-05)
 ------------------

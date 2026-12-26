@@ -77,3 +77,8 @@ def test_extractor_with_custom_tld_extract_instance_successful(
 def test_punyencoded_url() -> None:
     result = get_etld1('http://xn----7sbi4aadnjoecmhmg9juc.xn--p1ai')
     assert result == 'xn----7sbi4aadnjoecmhmg9juc.xn--p1ai'
+
+
+def test_get_etld1_on_bare_public_suffix() -> None:
+    assert get_etld1('http://github.io') == ''
+    assert get_etld1('http://co.uk') == ''

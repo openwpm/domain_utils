@@ -166,7 +166,7 @@ def get_etld1(url: str, **kwargs: Unpack[_StemKwargs]) -> str:
         of the url is a valid IP address.
     """
     parsed = _get_tld_extract(url, **kwargs)
-    if parsed.suffix == '':
+    if parsed.domain == '' or parsed.suffix == '':
         return parsed.domain
     else:
         return f'{parsed.domain}.{parsed.suffix}'
@@ -205,16 +205,14 @@ def hostname_subparts(
         List of slices of of a url's hostname down to the eTLD+1 / PS+1.
     """
     ext = _get_tld_extract(url, **kwargs)
-    etld1 = get_etld1(url, **kwargs)
 
     # If an IP address, just return a single item list with the IP
     if is_ip_address(ext.domain):
         return [ext.domain]
 
-    # We expect all eTLD+1s to have at least one '.'
-    # If they don't, the url was likely malformed, so we'll just
+    # Without a public suffix the url was likely malformed, so we'll just
     # return an empty list
-    if '.' not in etld1:
+    if ext.suffix == '':
         return []
 
     # Build a string of the URL except the suffix

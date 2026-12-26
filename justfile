@@ -87,7 +87,7 @@ dist: clean
     @ls -l dist
 
 # everything CI runs, in the order it runs it
-ci: lint typecheck test-all dist docs
+ci: lint typecheck test-all dist (test-wheel '3.14') docs
 
 # check the tag and build the distributions for it
 release-build tag: (check-version tag) dist
@@ -104,7 +104,8 @@ test-wheel version dist_dir='dist':
     {{ uv }} pip install --python "$workdir/.venv/bin/python" {{ dist_dir }}/*.whl pytest
     cp -r tests "$workdir/tests"
     cd "$workdir"
-    ./.venv/bin/python -m pytest tests -p no:cacheprovider
+    # That test is about scripts/, which the wheel does not contain.
+    ./.venv/bin/python -m pytest tests -p no:cacheprovider --ignore tests/test_release_script.py
 
 # set the version and name the changelog section, e.g. `just bump 0.8.0`
 bump version:
